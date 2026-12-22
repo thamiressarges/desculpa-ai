@@ -1,0 +1,143 @@
+# CHECKLIST.md — DesculpaAI
+
+Checklist de implementação baseado em PRD.md (v1.2), DESIGN_SYSTEM.md (v1.0) e TASKS.md (v1.0).
+Todos os itens iniciam não marcados (`- [ ]`). Vinculados às TASKs do TASKS.md sempre que aplicável.
+Nenhum item deve ser marcado como concluído antes de evidência verificável.
+
+---
+
+## 1. Planejamento e documentação (PRD.md e DESIGN_SYSTEM.md)
+
+- [ ] Ler e validar PRD.md (visão geral, escopo, RF-001 a RF-014, RNF-001 a RNF-006, HU-01 a HU-07, modelo de dados, Definition of Done)
+- [ ] Ler e validar DESIGN_SYSTEM.md (identidade visual, paleta de cores, tipografia, espaçamento, componentes base, acessibilidade)
+- [ ] Aprovar DESIGN_SYSTEM.md antes de iniciar implementação visual
+- [ ] Revisar TASKS.md e ordem sugerida de execução (27 tarefas divididas em Onda 1 e Onda 2)
+- [ ] Registrar pontos que precisam de decisão humana (biblioteca de toasts, provedor de auth, rotação de GROQ_API_KEY, select vs radio, contador de caracteres, deploy)
+
+---
+
+## 2. Configuração do ambiente e repositório
+
+- [ ] TASK-001 — Criar projeto Vite + React + TypeScript (`npm create vite@latest desculpa-ai -- --template react-ts`)
+- [ ] TASK-001 — Instalar dependências: react-router-dom, lucide-react, sonner, clsx, tailwind-merge
+- [ ] TASK-001 — Configurar Tailwind CSS (PostCSS, tailwind.config.js)
+- [ ] TASK-001 — Configurar tsconfig.json (modo estrito, noUncheckedIndexedAccess)
+- [ ] TASK-001 — Adicionar .gitignore ignorando .env, .env.local, node_modules, dist
+- [ ] TASK-001 — Criar .env.example com VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY (sem segredos reais)
+- [ ] Verificar `npm run dev` rodando em localhost sem erros
+- [ ] Verificar `npm run build` concluído com sucesso
+- [ ] Verificar TypeScript compila sem erros (`tsc --noEmit`)
+
+---
+
+## 3. Onda 1 — Tokens, componentes base e telas com mocks (UI/UX)
+
+### Tokens de design
+- [ ] TASK-002 — Criar src/styles/design-tokens.css com variáveis --ds-* (cores, tipografia, espaçamento, border-radius, sombras) para modos light e dark
+- [ ] TASK-002 — Mapear theme.extend.colors do Tailwind para os tokens
+- [ ] TASK-002 — Registrar fonte Inter (Google Fonts ou fontsource)
+- [ ] TASK-002 — Verificar classes Tailwind (bg-primary, text-primary, border-border, etc.) resolvendo para tokens --ds-*
+- [ ] TASK-002 — Modo escuro ativado via classe dark do Tailwind
+
+### Componentes base
+- [ ] TASK-003 — Botão: tamanhos sm/md/lg, estados default/hover/active/focus/disabled/loading, variantes primary/secondary/ghost/danger/loading
+- [ ] TASK-003 — Input e Select: estados default/focus/error/disabled
+- [ ] TASK-003 — Textarea: redimensionável apenas verticalmente
+- [ ] TASK-004 — Card, Badge (variantes semânticas), Modal acessível (aria-modal, role=dialog, fecha com Esc/backdrop, foco gerenciado, aria-labelledby)
+- [ ] TASK-004 — Tabela (células, zebra striping, hover de linha, estado vazio)
+- [ ] TASK-004 — Skeleton (shimmer animado 1.5s, infinite, ease-in-out)
+
+### Sistema de Toasts e mocks
+- [ ] TASK-005 — Configurar toasts (sonner ou react-hot-toast) em top-right, duração 3–4s, botão de fechar, aria-live="polite"
+- [ ] TASK-006 — Criar mocks em src/mocks/ (excuses.ts, categories.ts, tones.ts, users.ts) tipados com TypeScript
+- [ ] TASK-006 — Mocks com ≥ 5 desculpas por usuário, category/tone restritos aos valores do PRD
+
+### Telas com mocks
+- [ ] TASK-007 — Navbar dinâmica (visitante: Home/Login/Cadastro; autenticado: Gerador/Minhas Desculpas/e-mail/Logout)
+- [ ] TASK-008 — Página Home (/) com CTA "Começar" e redirecionamento inteligente (auth → /gerador; visitante → /login)
+- [ ] TASK-009 — Página Cadastro (/registro) com validação de senha forte (5 critérios em tempo real)
+- [ ] TASK-010 — Página Login (/login) com aviso de e-mail não confirmado e botão de reenvio
+- [ ] TASK-011 — Página Gerador (/gerador) com dados mockados (situação ≤500 chars, categoria, tom, loading, erro, salvar/salvo)
+- [ ] TASK-012 — Página Minhas Desculpas (/minhas-desculpas) com tabela, cópia, exclusão com modal e estado vazio
+
+---
+
+## 4. Onda 1 — Aprovação visual, responsividade e acessibilidade
+
+- [ ] TASK-013 — Acessibilidade visual (WCAG AA): contraste 4.5:1 normal / 3:1 grande, labels visíveis, toque 44×44px, foco visível, teclado (Tab/Enter/Espaço/Esc), aria-live em toasts, prefers-reduced-motion, ícones + texto
+- [ ] TASK-014 — Responsividade: breakpoints sm/md/lg/xl, tabela com rolagem horizontal em mobile, modal 90–95% largura mobile, navbar mobile
+- [ ] Revisar conformidade com DESIGN_SYSTEM (cores, tipografia, espaçamento, border-radius, sombras)
+- [ ] Aprovação visual do DESIGN_SYSTEM (status: aguardando validação do produto)
+
+---
+
+## 5. Onda 2 — Banco de dados, migrações e backend/APIs
+
+- [ ] TASK-015 — Criar tabela public.excuses conforme PRD seção 6 (colunas, tipos, restrições CHECK)
+- [ ] TASK-015 — Ativar RLS com políticas SELECT/INSERT/DELETE onde auth.uid() = user_id
+- [ ] TASK-015 — Validar isolamento de dados (HU-07: Usuário A não acessa registros do Usuário B)
+- [ ] TASK-016 — Implantar Edge Function generate-excuse com verify_jwt = true
+- [ ] TASK-016 — Validar token do usuário, separar system prompt e user input (mitigar prompt injection)
+- [ ] TASK-016 — Validar e limitar situation (máx. 500 chars) e valores de category e tone
+- [ ] TASK-016 — Chamar modelo gratuito do Groq e retornar { excuse }
+- [ ] TASK-016 — Implementar rate limit básico por usuário
+- [ ] TASK-016 — Configurar GROQ_API_KEY apenas nos Secrets do Supabase (nunca no frontend nem em commits)
+
+---
+
+## 6. Onda 2 — Autenticação, autorização e segurança
+
+- [ ] TASK-017 — Criar src/lib/supabase.ts (client browser)
+- [ ] TASK-017 — Criar src/contexts/AuthContext.tsx ouvindo supabase.auth.onAuthStateChange
+- [ ] TASK-017 — Expor user, session, signUp, signIn, signOut, loading, resendConfirmationEmail
+- [ ] TASK-017 — Proteger rotas privadas (/gerador, /minhas-desculpas) redirecionando não autenticados para /login
+- [ ] TASK-017 — Redirecionar autenticados de /login e /registro para /gerador
+- [ ] TASK-018 — Cadastro com confirmação de e-mail e reenvio (Supabase Auth)
+- [ ] TASK-019 — Login, logout e proteção de rotas
+- [ ] TASK-025 — Rotação de chave GROQ_API_KEY (revogar/rotacionar no painel do Groq)
+- [ ] TASK-025 — .env ignorado no .gitignore; nenhuma chave sensível no frontend ou commits
+- [ ] TASK-025 — Prevenção de XSS: texto da IA renderizado como texto puro (sem dangerouslySetInnerHTML)
+- [ ] Verificar RF-003 a RF-007 (autenticação e navegação)
+- [ ] Verificar RNF-004 (segurança de chaves)
+
+---
+
+## 7. Onda 2 — Integração do frontend (substituição dos mocks pela lógica real)
+
+- [ ] TASK-020 — Conectar gerador à Edge Function generate-excuse (JWT + payload { situation, category, tone }), loading e erro
+- [ ] TASK-021 — Salvar desculpa no banco public.excuses (INSERT com user_id), prevenção de duplicidade (salvo)
+- [ ] TASK-022 — Carregar desculpas do usuário autenticado via Supabase (SELECT com RLS), tabela exibe apenas registros do usuário
+- [ ] TASK-023 — Cópia rápida real com navigator.clipboard.writeText e Toast (sucesso/erro)
+- [ ] TASK-024 — Exclusão com modal de confirmação real (Supabase DELETE com RLS, tabela atualizada, Toast)
+- [ ] Verificar RF-008 a RF-014 (geração, salvamento, cópia, exclusão)
+
+---
+
+## 8. Testes automatizados, manuais e CI/CD
+
+- [ ] TASK-026 — Testar HU-01: cadastro com senha forte
+- [ ] TASK-026 — Testar HU-02: login antes de confirmar e-mail
+- [ ] TASK-026 — Testar HU-03: proteção de rotas privadas
+- [ ] TASK-026 — Testar HU-04: geração e falha da IA (erro/429, texto preservado)
+- [ ] TASK-026 — Testar HU-05: cópia rápida com feedback (Toast)
+- [ ] TASK-026 — Testar HU-06: exclusão segura e cancelamento (Esc/backdrop)
+- [ ] TASK-026 — Testar HU-07: isolamento de dados (RLS)
+- [ ] TASK-028 — Configurar Vitest + React Testing Library
+- [ ] TASK-028 — Criar testes automatizados para HU-01 a HU-07
+- [ ] TASK-028 — Configurar pipeline de CI/CD (build, lint, typecheck, testes)
+- [ ] TASK-028 — Executar testes de integração crítica (rotas protegidas, Edge Function, RLS)
+- [ ] Validar estados vazios, de erro e de carregamento em todas as telas
+
+---
+
+## 9. Preparação para release e validação final
+
+- [ ] TASK-027 — Validar Definition of Done do PRD (todos RF-001 a RF-014 implementados)
+- [ ] TASK-027 — Confirmar RLS ativo na tabela public.excuses
+- [ ] TASK-027 — Confirmar Edge Function generate-excuse implantada com verify_jwt = true e GROQ_API_KEY rotacionada
+- [ ] TASK-027 — Confirmar .env ignorado no .gitignore e sem chaves sensíveis no frontend
+- [ ] TASK-027 — Confirmar interface responsiva e acessível em desktop e mobile
+- [ ] TASK-027 — Atualizar README com instruções de setup, variáveis de ambiente e fluxo de deploy
+- [ ] Revisar critérios de conclusão (PRD seção 8) completamente atendidos
+- [ ] Validação final em ambiente de homologação/produção
+- [ ] Aprovação para release
