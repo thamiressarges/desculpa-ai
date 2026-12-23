@@ -1,0 +1,128 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+@theme {
+  /* --- Cores primária --- */
+  --ds-primary: 99 102 241;
+  --ds-primary-hover: 79 70 229;
+  --ds-primary-active: 67 56 202;
+  --ds-primary-disabled: 199 194 254;
+
+  /* --- Cores secundária --- */
+  --ds-secondary: 100 116 139;
+  --ds-secondary-hover: 71 85 105;
+  --ds-secondary-active: 51 65 85;
+
+  /* --- Cores de destaque (accent) --- */
+  --ds-accent: 245 158 11;
+  --ds-accent-hover: 217 119 6;
+  --ds-accent-active: 180 83 9;
+
+  /* --- Cores neutras --- */
+  --ds-background: 255 255 255;
+  --ds-background-secondary: 248 250 252;
+  --ds-card: 255 255 255;
+  --ds-border: 226 232 240;
+  --ds-border-hover: 203 213 225;
+  --ds-text-primary: 15 23 42;
+  --ds-text-secondary: 71 85 105;
+  --ds-text-muted: 148 163 184;
+  --ds-text-inverse: 255 255 255;
+
+  /* --- Cores semânticas --- */
+  --ds-success: 16 185 129;
+  --ds-success-hover: 5 150 105;
+  --ds-error: 239 68 68;
+  --ds-error-hover: 220 38 38;
+  --ds-warning: 245 158 11;
+  --ds-info: 59 130 246;
+
+  /* --- Mapeamento para classes utilitárias do Tailwind --- */
+  --color-primary: rgb(var(--ds-primary));
+  --color-secondary: rgb(var(--ds-secondary));
+  --color-accent: rgb(var(--ds-accent));
+  --color-background: rgb(var(--ds-background));
+  --color-background-secondary: rgb(var(--ds-background-secondary));
+  --color-card: rgb(var(--ds-card));
+  --color-border: rgb(var(--ds-border));
+  --color-text-primary: rgb(var(--ds-text-primary));
+  --color-text-secondary: rgb(var(--ds-text-secondary));
+  --color-text-muted: rgb(var(--ds-text-muted));
+  --color-text-inverse: rgb(var(--ds-text-inverse));
+  --color-success: rgb(var(--ds-success));
+  --color-error: rgb(var(--ds-error));
+  --color-warning: rgb(var(--ds-warning));
+  --color-info: rgb(var(--ds-info));
+
+  /* --- Tipografia (escala DESIGN_SYSTEM) --- */
+  --ds-text-h1: 2.25rem;
+  --ds-text-h1-line-height: 1.2;
+  --ds-text-h1-font-weight: 700;
+  --ds-text-h2: 1.875rem;
+  --ds-text-h2-line-height: 1.25;
+  --ds-text-h2-font-weight: 700;
+  --ds-text-h3: 1.5rem;
+  --ds-text-h3-line-height: 1.33;
+  --ds-text-h3-font-weight: 600;
+  --ds-text-h4: 1.25rem;
+  --ds-text-h4-line-height: 1.4;
+  --ds-text-h4-font-weight: 600;
+  --ds-text-body: 1rem;
+  --ds-text-body-line-height: 1.5;
+  --ds-text-body-sm: 0.875rem;
+  --ds-text-body-sm-line-height: 1.5;
+  --ds-text-caption: 0.75rem;
+  --ds-text-caption-line-height: 1.4;
+  --ds-text-overline: 0.75rem;
+  --ds-text-overline-line-height: 1.5;
+  --ds-text-overline-font-weight: 600;
+
+  /* --- Espaçamento (base 4px) e border-radius --- */
+  --ds-radius-sm: 4px;
+  --ds-radius-md: 8px;
+  --ds-radius-lg: 12px;
+  --ds-radius-xl: 16px;
+  --ds-radius-full: 9999px;
+
+  /* --- Sombras / elevação --- */
+  --ds-shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --ds-shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --ds-shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --ds-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+.dark {
+  /* --- Cores primária --- */
+  --ds-primary: 129 140 248;
+  --ds-primary-hover: 99 102 241;
+  --ds-primary-active: 79 70 229;
+  --ds-primary-disabled: 67 56 202;
+
+  /* --- Cores secundária --- */
+  --ds-secondary: 148 163 184;
+  --ds-secondary-hover: 100 116 139;
+  --ds-secondary-active: 71 85 105;
+
+  /* --- Cores de destaque (accent) --- */
+  --ds-accent: 251 191 36;
+  --ds-accent-hover: 245 158 11;
+  --ds-accent-active: 217 119 6;
+
+  /* --- Cores neutras --- */
+  --ds-background: 15 23 42;
+  --ds-background-secondary: 30 41 59;
+  --ds-card: 30 41 59;
+  --ds-border: 51 65 85;
+  --ds-border-hover: 71 85 105;
+  --ds-text-primary: 248 250 252;
+  --ds-text-secondary: 203 213 225;
+  --ds-text-muted: 100 116 139;
+  --ds-text-inverse: 15 23 42;
+
+  /* --- Cores semânticas --- */
+  --ds-success: 52 211 153;
+  --ds-success-hover: 16 185 129;
+  --ds-error: 248 113 113;
+  --ds-error-hover: 239 68 68;
+  --ds-warning: 251 191 36;
+  --ds-info: 96 165 250;
+}
