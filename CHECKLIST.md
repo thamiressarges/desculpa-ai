@@ -18,15 +18,15 @@ Nenhum item deve ser marcado como concluído antes de evidência verificável.
 
 ## 2. Configuração do ambiente e repositório
 
-- [ ] TASK-001 — Criar projeto Vite + React + TypeScript (`npm create vite@latest desculpa-ai -- --template react-ts`)
-- [ ] TASK-001 — Instalar dependências: react-router-dom, lucide-react, sonner, clsx, tailwind-merge
-- [ ] TASK-001 — Configurar Tailwind CSS (PostCSS, tailwind.config.js)
-- [ ] TASK-001 — Configurar tsconfig.json (modo estrito, noUncheckedIndexedAccess)
-- [ ] TASK-001 — Adicionar .gitignore ignorando .env, .env.local, node_modules, dist
-- [ ] TASK-001 — Criar .env.example com VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY (sem segredos reais)
-- [ ] Verificar `npm run dev` rodando em localhost sem erros
-- [ ] Verificar `npm run build` concluído com sucesso
-- [ ] Verificar TypeScript compila sem erros (`tsc --noEmit`)
+- [x] TASK-001 — Criar projeto Vite + React + TypeScript (`npm create vite@latest desculpa-ai -- --template react-ts`)
+- [x] TASK-001 — Instalar dependências: react-router-dom, lucide-react, sonner, clsx, tailwind-merge
+- [x] TASK-001 — Configurar Tailwind CSS (PostCSS, tailwind.config.js)
+- [x] TASK-001 — Configurar tsconfig.json (modo estrito, noUncheckedIndexedAccess)
+- [x] TASK-001 — Adicionar .gitignore ignorando .env, .env.local, node_modules, dist
+- [x] TASK-001 — Criar .env.example com VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY (sem segredos reais)
+- [x] Verificar `npm run dev` rodando em localhost sem erros
+- [x] Verificar `npm run build` concluído com sucesso
+- [x] Verificar TypeScript compila sem erros (`tsc --noEmit`)
 
 ---
 
@@ -40,17 +40,17 @@ Nenhum item deve ser marcado como concluído antes de evidência verificável.
 - [ ] TASK-002 — Modo escuro ativado via classe dark do Tailwind
 
 ### Componentes base
-- [ ] TASK-003 — Botão: tamanhos sm/md/lg, estados default/hover/active/focus/disabled/loading, variantes primary/secondary/ghost/danger/loading
-- [ ] TASK-003 — Input e Select: estados default/focus/error/disabled
-- [ ] TASK-003 — Textarea: redimensionável apenas verticalmente
-- [ ] TASK-004 — Card, Badge (variantes semânticas), Modal acessível (aria-modal, role=dialog, fecha com Esc/backdrop, foco gerenciado, aria-labelledby)
-- [ ] TASK-004 — Tabela (células, zebra striping, hover de linha, estado vazio)
-- [ ] TASK-004 — Skeleton (shimmer animado 1.5s, infinite, ease-in-out)
+- [x] TASK-003 — Botão: tamanhos sm/md/lg, estados default/hover/active/focus/disabled/loading, variantes primary/secondary/ghost/danger/loading
+- [x] TASK-003 — Input e Select: estados default/focus/error/disabled
+- [x] TASK-003 — Textarea: redimensionável apenas verticalmente
+- [x] TASK-004 — Card, Badge (variantes semânticas), Modal acessível (aria-modal, role=dialog, fecha com Esc/backdrop, foco gerenciado, aria-labelledby)
+- [x] TASK-004 — Tabela (células, zebra striping, hover de linha, estado vazio)
+- [x] TASK-004 — Skeleton (shimmer animado 1.5s, infinite, ease-in-out)
 
 ### Sistema de Toasts e mocks
-- [ ] TASK-005 — Configurar toasts (sonner ou react-hot-toast) em top-right, duração 3–4s, botão de fechar, aria-live="polite"
-- [ ] TASK-006 — Criar mocks em src/mocks/ (excuses.ts, categories.ts, tones.ts, users.ts) tipados com TypeScript
-- [ ] TASK-006 — Mocks com ≥ 5 desculpas por usuário, category/tone restritos aos valores do PRD
+- [x] TASK-005 — Configurar toasts (sonner ou react-hot-toast) em top-right, duração 3–4s, botão de fechar, aria-live="polite"
+- [x] TASK-006 — Criar mocks em src/mocks/ (excuses.ts, categories.ts, tones.ts, users.ts) tipados com TypeScript
+- [x] TASK-006 — Mocks com ≥ 5 desculpas por usuário, category/tone restritos aos valores do PRD
 
 ### Telas com mocks
 - [ ] TASK-007 — Navbar dinâmica (visitante: Home/Login/Cadastro; autenticado: Gerador/Minhas Desculpas/e-mail/Logout)

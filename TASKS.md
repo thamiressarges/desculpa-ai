@@ -18,20 +18,14 @@ Objetivo: construir todo o visual, componentes reutilizáveis e telas navegávei
 **RF:** RNF-001 (stack tecnológica)  
 **Depende de:** —  
 **Prioridade:** Crítica  
-**Complexidade:** P
-
-Criar projeto com `npm create vite@latest desculpa-ai -- --template react-ts`.  
-Instalar dependências: `react-router-dom`, `lucide-react`, `sonner`, `clsx`, `tailwind-merge`.  
-Configurar Tailwind CSS (PostCSS, `tailwind.config.js`).  
-Configurar `tsconfig.json` (modo estrito, `noUncheckedIndexedAccess`).  
-Adicionar `.gitignore` ignorando `.env`, `.env.local`, `node_modules`, `dist`.  
-Criar `.env.example` com `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` (sem segredos reais).
+**Complexidade:** P  
+**Status:** Concluída (Issue #29, PR #30, merged em main)
 
 **Critérios de aceite:**
-- `npm run dev` roda em localhost sem erros.
-- `npm run build` concluído com sucesso.
-- TypeScript compila sem erros (`tsc --noEmit`).
-- `.env.example` presente e sem valores sensíveis.
+- [x] `npm run dev` roda em localhost sem erros.
+- [x] `npm run build` concluído com sucesso.
+- [x] TypeScript compila sem erros (`tsc --noEmit`).
+- [x] `.env.example` presente e sem valores sensíveis.
 
 ---
 
@@ -56,7 +50,8 @@ Registrar fonte `Inter` (Google Fonts ou fontsource).
 **RF:** DESIGN_SYSTEM (seção 6.1 a 6.4)  
 **Depende de:** TASK-002  
 **Prioridade:** Crítica  
-**Complexidade:** M
+**Complexidade:** M  
+**Status:** Concluída (Issue #2, PR #32, merged em main)
 
 Implementar componentes reutilizáveis com tamanhos `sm`/`md`/`lg` e estados `default`/`hover`/`active`/`focus`/`disabled`/`loading`.  
 Botão com variantes `primary`/`secondary`/`ghost`/`danger`/`loading`.  
@@ -74,7 +69,8 @@ Textarea redimensionável apenas verticalmente.
 **RF:** DESIGN_SYSTEM (seção 6.5 a 6.9)  
 **Depende de:** TASK-003  
 **Prioridade:** Alta  
-**Complexidade:** M
+**Complexidade:** M  
+**Status:** Concluída (Issue #3, PR #33, merged em main)
 
 Implementar Card (padding, border-radius, sombra), Badge (variantes semânticas), Modal acessível (`aria-modal="true"`, `role="dialog"`, fecha com `Esc`, clique no backdrop, foco gerenciado, `aria-labelledby`), Tabela (células, zebra striping opcional, hover de linha, estado vazio), Skeleton (shimmer animado, border-radius variado).
 
@@ -90,7 +86,8 @@ Implementar Card (padding, border-radius, sombra), Badge (variantes semânticas)
 **RF:** RF-013, RF-014, RNF-006  
 **Depende de:** TASK-001  
 **Prioridade:** Alta  
-**Complexidade:** P
+**Complexidade:** P  
+**Status:** Concluída (Issue #4, PR #34, merged em main)
 
 Configurar biblioteca de toasts (`sonner` ou `react-hot-toast`) posicionada no canto superior direito (`top-right`).  
 Duração de 3–4 segundos com botão de fechar manual.  
@@ -108,7 +105,8 @@ Usado para cópia, salvamento, exclusão e autenticação.
 **RF:** RF-008, RF-012  
 **Depende de:** TASK-001  
 **Prioridade:** Alta  
-**Complexidade:** P
+**Complexidade:** P  
+**Status:** Concluída (Issue #5, PR #35, merged em main)
 
 Criar `src/mocks/excuses.ts`, `src/mocks/categories.ts`, `src/mocks/tones.ts` e `src/mocks/users.ts`.  
 Dados realistas e consistentes com o esquema da tabela `public.excuses` (PRD seção 6): `id`, `user_id`, `situation` (≤500 chars), `category` (`Trabalho`, `Família`, `Amigos`), `tone` (`Engraçado`, `Sério`, `Triste`), `excuse_text`, `created_at`.
@@ -591,4 +589,37 @@ Configurar pipeline de CI/CD (build, lint, typecheck, testes) em ambiente de hom
 
 ---
 
-**Status:** Aguardando aprovação. Nenhum código foi escrito e nenhuma Issue foi criada ainda.
+## GitHub Issues criadas
+
+| TASK-ID | Issue | URL | Onda |
+|:---|:---|:---|:---|
+| TASK-001 | #29 | https://github.com/thamiressarges/desculpa-ai/issues/29 | ui-design |
+| TASK-002 | #1 | https://github.com/thamiressarges/desculpa-ai/issues/1 | ui-design |
+| TASK-003 | #2 | https://github.com/thamiressarges/desculpa-ai/issues/2 | ui-design |
+| TASK-004 | #3 | https://github.com/thamiressarges/desculpa-ai/issues/3 | ui-design |
+| TASK-005 | #4 | https://github.com/thamiressarges/desculpa-ai/issues/4 | ui-design |
+| TASK-006 | #5 | https://github.com/thamiressarges/desculpa-ai/issues/5 | ui-design |
+| TASK-007 | #6 | https://github.com/thamiressarges/desculpa-ai/issues/6 | ui-design |
+| TASK-008 | #8 | https://github.com/thamiressarges/desculpa-ai/issues/8 | ui-design |
+| TASK-009 | #13 | https://github.com/thamiressarges/desculpa-ai/issues/13 | ui-design |
+| TASK-010 | #12 | https://github.com/thamiressarges/desculpa-ai/issues/12 | ui-design |
+| TASK-011 | #14 | https://github.com/thamiressarges/desculpa-ai/issues/14 | ui-design |
+| TASK-012 | #9 | https://github.com/thamiressarges/desculpa-ai/issues/9 | ui-design |
+| TASK-013 | #10 | https://github.com/thamiressarges/desculpa-ai/issues/10 | ui-design |
+| TASK-014 | #11 | https://github.com/thamiressarges/desculpa-ai/issues/11 | ui-design |
+| TASK-015 | #15 | https://github.com/thamiressarges/desculpa-ai/issues/15 | funcionalidades |
+| TASK-016 | #16 | https://github.com/thamiressarges/desculpa-ai/issues/16 | funcionalidades |
+| TASK-017 | #17 | https://github.com/thamiressarges/desculpa-ai/issues/17 | funcionalidades |
+| TASK-018 | #18 | https://github.com/thamiressarges/desculpa-ai/issues/18 | funcionalidades |
+| TASK-019 | #19 | https://github.com/thamiressarges/desculpa-ai/issues/19 | funcionalidades |
+| TASK-020 | #20 | https://github.com/thamiressarges/desculpa-ai/issues/20 | funcionalidades |
+| TASK-021 | #21 | https://github.com/thamiressarges/desculpa-ai/issues/21 | funcionalidades |
+| TASK-022 | #22 | https://github.com/thamiressarges/desculpa-ai/issues/22 | funcionalidades |
+| TASK-023 | #23 | https://github.com/thamiressarges/desculpa-ai/issues/23 | funcionalidades |
+| TASK-024 | #24 | https://github.com/thamiressarges/desculpa-ai/issues/24 | funcionalidades |
+| TASK-025 | #25 | https://github.com/thamiressarges/desculpa-ai/issues/25 | funcionalidades |
+| TASK-026 | #26 | https://github.com/thamiressarges/desculpa-ai/issues/26 | funcionalidades |
+| TASK-027 | #27 | https://github.com/thamiressarges/desculpa-ai/issues/27 | funcionalidades |
+| TASK-028 | #28 | https://github.com/thamiressarges/desculpa-ai/issues/28 | funcionalidades |
+
+**Status:** 28 Issues criadas no GitHub (referenciando PRD.md, DESIGN_SYSTEM.md e TASKS.md). Aguardando autorização para iniciar o desenvolvimento.
