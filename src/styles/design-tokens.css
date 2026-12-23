@@ -37,21 +37,21 @@
   --ds-info: 59 130 246;
 
   /* --- Mapeamento para classes utilitárias do Tailwind --- */
-  --color-primary: rgb(var(--ds-primary) / <alpha-value>);
-  --color-secondary: rgb(var(--ds-secondary) / <alpha-value>);
-  --color-accent: rgb(var(--ds-accent) / <alpha-value>);
-  --color-background: rgb(var(--ds-background) / <alpha-value>);
-  --color-background-secondary: rgb(var(--ds-background-secondary) / <alpha-value>);
-  --color-card: rgb(var(--ds-card) / <alpha-value>);
-  --color-border: rgb(var(--ds-border) / <alpha-value>);
-  --color-text-primary: rgb(var(--ds-text-primary) / <alpha-value>);
-  --color-text-secondary: rgb(var(--ds-text-secondary) / <alpha-value>);
-  --color-text-muted: rgb(var(--ds-text-muted) / <alpha-value>);
-  --color-text-inverse: rgb(var(--ds-text-inverse) / <alpha-value>);
-  --color-success: rgb(var(--ds-success) / <alpha-value>);
-  --color-error: rgb(var(--ds-error) / <alpha-value>);
-  --color-warning: rgb(var(--ds-warning) / <alpha-value>);
-  --color-info: rgb(var(--ds-info) / <alpha-value>);
+  --color-primary: rgb(var(--ds-primary));
+  --color-secondary: rgb(var(--ds-secondary));
+  --color-accent: rgb(var(--ds-accent));
+  --color-background: rgb(var(--ds-background));
+  --color-background-secondary: rgb(var(--ds-background-secondary));
+  --color-card: rgb(var(--ds-card));
+  --color-border: rgb(var(--ds-border));
+  --color-text-primary: rgb(var(--ds-text-primary));
+  --color-text-secondary: rgb(var(--ds-text-secondary));
+  --color-text-muted: rgb(var(--ds-text-muted));
+  --color-text-inverse: rgb(var(--ds-text-inverse));
+  --color-success: rgb(var(--ds-success));
+  --color-error: rgb(var(--ds-error));
+  --color-warning: rgb(var(--ds-warning));
+  --color-info: rgb(var(--ds-info));
 
   /* --- Tipografia (escala DESIGN_SYSTEM) --- */
   --ds-text-h1: 2.25rem;
