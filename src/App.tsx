@@ -18,22 +18,15 @@ function AuthLayout() {
   )
 }
 
-function PublicLayout() {
-  return <Outlet />
-}
-
 function App() {
   return (
     <MockAuthProvider>
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<PublicLayout />}>
-            <Route index element={<Home />} />
+          <Route element={<AuthLayout />}>
+            <Route path="/" element={<Home />} />
             <Route path="login" element={<LoginPage />} />
             <Route path="registro" element={<RegistroPage />} />
-          </Route>
-          <Route
-            element={<AuthLayout />}>
             <Route path="gerador" element={<GeradorPage />} />
             <Route path="minhas-desculpas" element={<MinhasDesculpasPage />} />
           </Route>
