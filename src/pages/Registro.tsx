@@ -76,52 +76,58 @@ export function RegistroPage() {
 
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <label className="block text-text-primary text-sm font-medium mb-1">
+              <label htmlFor="registro-email" className="block text-text-primary text-sm font-medium mb-1">
                 E-mail
               </label>
               <Input
+                id="registro-email"
                 type="email"
                 placeholder="seu@email.com"
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
                 error={!isEmailValid && email.length > 0}
                 required
+                aria-describedby={!isEmailValid && email.length > 0 ? 'registro-email-error' : undefined}
               />
               {!isEmailValid && email.length > 0 && (
-                <p className="text-error text-xs mt-1">
+                <p id="registro-email-error" className="text-error text-xs mt-1">
                   Informe um e-mail válido.
                 </p>
               )}
             </div>
 
             <div>
-              <label className="block text-text-primary text-sm font-medium mb-1">
+              <label htmlFor="registro-senha" className="block text-text-primary text-sm font-medium mb-1">
                 Senha
               </label>
               <Input
+                id="registro-senha"
                 type="password"
                 placeholder="••••••••"
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
                 error={password.length > 0 && !allCriteriaMet}
                 required
+                aria-describedby={password.length > 0 && !allCriteriaMet ? 'registro-senha-error' : undefined}
               />
             </div>
 
             <div>
-              <label className="block text-text-primary text-sm font-medium mb-1">
+              <label htmlFor="registro-confirmar-senha" className="block text-text-primary text-sm font-medium mb-1">
                 Confirme a senha
               </label>
               <Input
+                id="registro-confirmar-senha"
                 type="password"
                 placeholder="••••••••"
                 value={confirmPassword}
                 onChange={(event) => setConfirmPassword(event.target.value)}
                 error={confirmPassword.length > 0 && !passwordsMatch}
                 required
+                aria-describedby={confirmPassword.length > 0 && !passwordsMatch ? 'registro-confirmar-senha-error' : undefined}
               />
               {confirmPassword.length > 0 && !passwordsMatch && (
-                <p className="text-error text-xs mt-1">
+                <p id="registro-confirmar-senha-error" className="text-error text-xs mt-1">
                   As senhas não coincidem.
                 </p>
               )}

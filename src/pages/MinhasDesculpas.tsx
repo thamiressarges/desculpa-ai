@@ -182,17 +182,9 @@ export function MinhasDesculpasPage() {
               Gere sua primeira desculpa e salve-a para acessar aqui a qualquer
               momento.
             </p>
-            <a
-              href="/gerador"
-              onClick={(event) => {
-                event.preventDefault()
-                navigate('/gerador')
-              }}
-            >
-              <Button variant="primary" size="md">
-                Ir para o Gerador
-              </Button>
-            </a>
+            <Button variant="primary" size="md" onClick={() => navigate('/gerador')}>
+              Ir para o Gerador
+            </Button>
           </div>
         )}
 

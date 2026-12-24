@@ -24,3 +24,11 @@ html, body, #root {
   min-height: 100vh;
   font-family: var(--font-sans);
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-spin,
+  .animate-pulse,
+  [style*="ds-shimmer"] {
+    animation: none !important;
+  }
+}
