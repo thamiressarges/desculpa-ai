@@ -73,9 +73,9 @@ Nenhum item deve ser marcado como concluído antes de evidência verificável.
 
 ## 5. Onda 2 — Banco de dados, migrações e backend/APIs
 
-- [ ] TASK-015 — Criar tabela public.excuses conforme PRD seção 6 (colunas, tipos, restrições CHECK)
-- [ ] TASK-015 — Ativar RLS com políticas SELECT/INSERT/DELETE onde auth.uid() = user_id
-- [ ] TASK-015 — Validar isolamento de dados (HU-07: Usuário A não acessa registros do Usuário B)
+- [x] TASK-015 — Criar tabela public.excuses conforme PRD seção 6 (colunas, tipos, restrições CHECK)
+- [x] TASK-015 — Ativar RLS com políticas SELECT/INSERT/DELETE onde auth.uid() = user_id
+- [ ] TASK-015 — Validar isolamento de dados (HU-07: Usuário A não acessa registros do Usuário B) — migração pronta; validação ao vivo requer projeto Supabase ativo
 - [ ] TASK-016 — Implantar Edge Function generate-excuse com verify_jwt = true
 - [ ] TASK-016 — Validar token do usuário, separar system prompt e user input (mitigar prompt injection)
 - [ ] TASK-016 — Validar e limitar situation (máx. 500 chars) e valores de category e tone
