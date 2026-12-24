@@ -177,7 +177,8 @@ Estados link ativo/inativo/hover, responsividade mobile (menu hamburguer ou adap
 **RF:** RF-004, RF-006  
 **Depende de:** TASK-003, TASK-004  
 **Prioridade:** Alta  
-**Complexidade:** M
+**Complexidade:** M  
+**Status:** Concluída (Issue #12, PR #40, merged em main)
 
 Formulário: e-mail, senha.  
 Se e-mail não confirmado: aviso claro e botão "Reenviar e-mail de confirmação".  
