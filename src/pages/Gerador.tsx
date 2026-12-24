@@ -114,10 +114,11 @@ export function GeradorPage() {
 
           <div className="space-y-4">
             <div>
-              <label className="block text-text-primary text-sm font-medium mb-1">
+              <label htmlFor="gerador-situacao" className="block text-text-primary text-sm font-medium mb-1">
                 Situação
               </label>
               <Textarea
+                id="gerador-situacao"
                 rows={4}
                 maxLength={maxLength}
                 value={situation}
@@ -125,18 +126,20 @@ export function GeradorPage() {
                 placeholder="O que aconteceu? Descreva o contexto..."
                 error={status === 'error'}
                 className="min-h-[120px]"
+                aria-describedby="gerador-contador-caracteres"
               />
-              <p className={`text-text-caption mt-1 ${remainingChars < 0 ? 'text-error' : 'text-text-muted'}`}>
+              <p id="gerador-contador-caracteres" className={`text-text-caption mt-1 ${remainingChars < 0 ? 'text-error' : 'text-text-muted'}`}>
                 {remainingChars} caracteres restantes
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="block text-text-primary text-sm font-medium mb-1">
+                <label htmlFor="gerador-categoria" className="block text-text-primary text-sm font-medium mb-1">
                   Categoria
                 </label>
                 <Select
+                  id="gerador-categoria"
                   value={category}
                   onChange={(event) => setCategory(event.target.value as Category)}
                   error={status === 'error'}
@@ -152,10 +155,11 @@ export function GeradorPage() {
                 </Badge>
               </div>
               <div>
-                <label className="block text-text-primary text-sm font-medium mb-1">
+                <label htmlFor="gerador-tom" className="block text-text-primary text-sm font-medium mb-1">
                   Tom
                 </label>
                 <Select
+                  id="gerador-tom"
                   value={tone}
                   onChange={(event) => setTone(event.target.value as Tone)}
                   error={status === 'error'}

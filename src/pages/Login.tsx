@@ -72,39 +72,43 @@ export function LoginPage() {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-text-primary text-sm font-medium mb-1">
+              <label htmlFor="login-email" className="block text-text-primary text-sm font-medium mb-1">
                 E-mail
               </label>
               <Input
+                id="login-email"
                 type="email"
                 placeholder="seu@email.com"
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
                 error={!isEmailValid && email.length > 0}
                 required
+                aria-describedby={!isEmailValid && email.length > 0 ? 'login-email-error' : undefined}
               />
               {!isEmailValid && email.length > 0 && (
-                <p className="text-error text-xs mt-1">
+                <p id="login-email-error" className="text-error text-xs mt-1">
                   Informe um e-mail válido.
                 </p>
               )}
             </div>
 
             <div>
-              <label className="block text-text-primary text-sm font-medium mb-1">
+              <label htmlFor="login-senha" className="block text-text-primary text-sm font-medium mb-1">
                 Senha
               </label>
               <Input
+                id="login-senha"
                 type="password"
                 placeholder="••••••••"
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
                 required
+                aria-describedby="login-senha-error"
               />
             </div>
 
             {localError && (
-              <p className="text-error text-xs mt-1">
+              <p id="login-senha-error" className="text-error text-xs mt-1">
                 {localError}
               </p>
             )}
