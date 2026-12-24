@@ -1,23 +1,9 @@
-import { MessageCircle, Zap, Clock, ShieldCheck } from 'lucide-react'
+import { Zap, Clock, ShieldCheck } from 'lucide-react'
+import { Button } from '../components/Button'
 
 function Home() {
   return (
-    <div className="min-h-screen bg-white text-gray-900">
-      <header className="border-b border-gray-200 bg-white">
-        <div className="mx-auto max-w-7xl px-4 h-16 flex items-center justify-between">
-          <span className="flex items-center gap-2 text-xl font-semibold tracking-tight">
-            <div className="bg-indigo-600 text-white rounded-md p-[6px] flex items-center justify-center">
-              <MessageCircle className="w-4 h-4" aria-hidden="true" />
-            </div>
-            DesculpaAI
-          </span>
-          <nav className="flex items-center gap-3">
-            <a href="/login" className="text-xs font-medium text-gray-700 border border-gray-500 hover:border-primary hover:text-primary transition-colors px-2 py-1 rounded-md">Entrar</a>
-            <a href="/registro" className="bg-primary border-primary text-white text-xs font-medium px-3 py-1.5 rounded-md hover:bg-primary-hover transition-colors">Criar conta</a>
-          </nav>
-        </div>
-      </header>
-
+    <div className="min-h-screen bg-background text-text-primary">
       <main className="mx-auto max-w-7xl px-4 py-12">
         {/* Hero */}
         <section className="mb-24 text-center">
@@ -25,11 +11,13 @@ function Home() {
             <span className="w-2 h-2 rounded-full bg-primary animate-pulse" aria-hidden="true" />
             Gerador de desculpas via IA
           </div>
-          <h1 className="text-4xl font-bold text-text-primary mb-6">Desculpas convincentes em segundos</h1>
+          <h1 className="text-text-h1 font-bold text-text-primary mb-6">Desculpas convincentes em segundos</h1>
           <p className="text-text-secondary mb-8 max-w-2xl mx-auto text-lg">
             Crie desculpas criativas, contextuais e convincentes para qualquer situação com a ajuda da IA.
           </p>
-          <button className="bg-primary text-white px-8 py-4 text-lg font-medium rounded-md hover:bg-primary-hover transition-colors">Começar grátis</button>
+          <Button variant="primary" size="lg">
+            Começar grátis
+          </Button>
         </section>
 
         {/* Como funciona */}
