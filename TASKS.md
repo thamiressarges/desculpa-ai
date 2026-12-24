@@ -362,7 +362,8 @@ Redirecionar autenticados de `/login` e `/registro` para `/gerador`.
 **RF:** RF-003, RF-004  
 **Depende de:** TASK-017  
 **Prioridade:** Crítica  
-**Complexidade:** M
+**Complexidade:** M  
+**Status:** Concluída (Issue #18, PR #49, merged em main)
 
 Cadastro via Supabase Auth com e-mail e senha, exigindo confirmação via link no e-mail.  
 Botão "Reenviar e-mail de confirmação" funcional.  

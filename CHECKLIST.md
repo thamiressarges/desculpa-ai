@@ -92,7 +92,7 @@ Nenhum item deve ser marcado como concluído antes de evidência verificável.
 - [x] TASK-017 — Expor user, session, signUp, signIn, signOut, loading, resendConfirmationEmail
 - [x] TASK-017 — Proteger rotas privadas (/gerador, /minhas-desculpas) redirecionando não autenticados para /login
 - [x] TASK-017 — Redirecionar autenticados de /login e /registro para /gerador
-- [ ] TASK-018 — Cadastro com confirmação de e-mail e reenvio (Supabase Auth)
+- [x] TASK-018 — Cadastro com confirmação de e-mail e reenvio (Supabase Auth)
 - [ ] TASK-019 — Login, logout e proteção de rotas
 - [ ] TASK-025 — Rotação de chave GROQ_API_KEY (revogar/rotacionar no painel do Groq)
 - [ ] TASK-025 — .env ignorado no .gitignore; nenhuma chave sensível no frontend ou commits
