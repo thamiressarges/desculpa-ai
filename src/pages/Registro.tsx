@@ -1,9 +1,10 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { Button } from '../components/Button'
 import { Input } from '../components/Input'
-import { CheckCircle2, Mail } from 'lucide-react'
+import { CheckCircle2, Mail, AlertCircle } from 'lucide-react'
 import { showSuccess } from '../lib/toast'
+import { useAuth } from '../contexts/AuthContext'
 
 interface PasswordCriterion {
   id: string
@@ -20,26 +21,32 @@ const PASSWORD_CRITERIA: PasswordCriterion[] = [
 ]
 
 export function RegistroPage() {
+  const { signUp, isLoading, authError, clearError } = useAuth()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
-  const [isSubmitting, setIsSubmitting] = useState(false)
   const [showSuccessMessage, setShowSuccessMessage] = useState(false)
+
+  useEffect(() => {
+    clearError()
+  }, [clearError])
 
   const criteriaMet = PASSWORD_CRITERIA.filter((c) => c.test(password))
   const allCriteriaMet = criteriaMet.length === PASSWORD_CRITERIA.length
   const passwordsMatch = password === confirmPassword && password.length > 0
   const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
-  const canSubmit = allCriteriaMet && passwordsMatch && isEmailValid && !isSubmitting
+  const canSubmit = allCriteriaMet && passwordsMatch && isEmailValid && !isLoading
 
-  const handleSubmit = (event: React.FormEvent) => {
+  const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault()
-    setIsSubmitting(true)
-    setTimeout(() => {
-      setIsSubmitting(false)
+    clearError()
+    try {
+      await signUp(email, password)
       setShowSuccessMessage(true)
       showSuccess('Conta criada com sucesso! Verifique seu e-mail para confirmar.')
-    }, 1000)
+    } catch {
+      // AuthContext já define authError para exibição ao usuário
+    }
   }
 
   if (showSuccessMessage) {
@@ -155,13 +162,23 @@ export function RegistroPage() {
               })}
             </div>
 
+            {authError && (
+              <div className="rounded-md bg-error/10 border border-error/20 p-4 mb-6">
+                <div className="flex items-start gap-3">
+                  <AlertCircle className="w-5 h-5 text-error shrink-0 mt-0.5" aria-hidden="true" />
+                  <div>
+                    <p className="text-text-sm text-text-secondary">{authError}</p>
+                  </div>
+                </div>
+              </div>
+            )}
             <Button
               variant="primary"
               size="lg"
               className="w-full"
               type="submit"
               disabled={!canSubmit}
-              loading={isSubmitting}
+              loading={isLoading}
             >
               Criar conta
             </Button>
