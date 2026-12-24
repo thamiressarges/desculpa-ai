@@ -52,6 +52,13 @@
   --color-error: rgb(var(--ds-error));
   --color-warning: rgb(var(--ds-warning));
   --color-info: rgb(var(--ds-info));
+  --color-primary-hover: rgb(var(--ds-primary-hover));
+  --color-primary-active: rgb(var(--ds-primary-active));
+  --color-primary-disabled: rgb(var(--ds-primary-disabled));
+  --color-secondary-hover: rgb(var(--ds-secondary-hover));
+  --color-secondary-active: rgb(var(--ds-secondary-active));
+  --color-error-hover: rgb(var(--ds-error-hover));
+  --color-border-hover: rgb(var(--ds-border-hover));
 
   /* --- Tipografia (escala DESIGN_SYSTEM) --- */
   --ds-text-h1: 2.25rem;
@@ -125,4 +132,11 @@
   --ds-error-hover: 239 68 68;
   --ds-warning: 251 191 36;
   --ds-info: 96 165 250;
+  --color-primary-hover: rgb(var(--ds-primary-hover));
+  --color-primary-active: rgb(var(--ds-primary-active));
+  --color-primary-disabled: rgb(var(--ds-primary-disabled));
+  --color-secondary-hover: rgb(var(--ds-secondary-hover));
+  --color-secondary-active: rgb(var(--ds-secondary-active));
+  --color-error-hover: rgb(var(--ds-error-hover));
+  --color-border-hover: rgb(var(--ds-border-hover));
 }
