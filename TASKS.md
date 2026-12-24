@@ -338,7 +338,8 @@ Configurar `GROQ_API_KEY` apenas nos *Secrets* do Supabase (nunca no frontend ne
 **RF:** RF-003 a RF-007  
 **Depende de:** TASK-015  
 **Prioridade:** Crítica  
-**Complexidade:** M
+**Complexidade:** M  
+**Status:** Concluída (Issue #17, PR #47, merged em main)
 
 Criar `src/lib/supabase.ts` (client browser).  
 Criar `src/contexts/AuthContext.tsx` ouvindo `supabase.auth.onAuthStateChange`.  

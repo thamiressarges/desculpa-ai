@@ -87,11 +87,11 @@ Nenhum item deve ser marcado como concluído antes de evidência verificável.
 
 ## 6. Onda 2 — Autenticação, autorização e segurança
 
-- [ ] TASK-017 — Criar src/lib/supabase.ts (client browser)
-- [ ] TASK-017 — Criar src/contexts/AuthContext.tsx ouvindo supabase.auth.onAuthStateChange
-- [ ] TASK-017 — Expor user, session, signUp, signIn, signOut, loading, resendConfirmationEmail
-- [ ] TASK-017 — Proteger rotas privadas (/gerador, /minhas-desculpas) redirecionando não autenticados para /login
-- [ ] TASK-017 — Redirecionar autenticados de /login e /registro para /gerador
+- [x] TASK-017 — Criar src/lib/supabase.ts (client browser)
+- [x] TASK-017 — Criar src/contexts/AuthContext.tsx ouvindo supabase.auth.onAuthStateChange
+- [x] TASK-017 — Expor user, session, signUp, signIn, signOut, loading, resendConfirmationEmail
+- [x] TASK-017 — Proteger rotas privadas (/gerador, /minhas-desculpas) redirecionando não autenticados para /login
+- [x] TASK-017 — Redirecionar autenticados de /login e /registro para /gerador
 - [ ] TASK-018 — Cadastro com confirmação de e-mail e reenvio (Supabase Auth)
 - [ ] TASK-019 — Login, logout e proteção de rotas
 - [ ] TASK-025 — Rotação de chave GROQ_API_KEY (revogar/rotacionar no painel do Groq)
