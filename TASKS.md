@@ -197,7 +197,8 @@ Redirecionamento para `/gerador` após login bem-sucedido (mock).
 **RF:** RF-008, RF-010  
 **Depende de:** TASK-003, TASK-004, TASK-005, TASK-006  
 **Prioridade:** Crítica  
-**Complexidade:** M
+**Complexidade:** M  
+**Status:** Concluída (Issue #14, PR #41, merged em main)
 
 Campo situação (textarea, máx. 500 caracteres, contador opcional).  
 Seleção de Categoria: `Trabalho`, `Família`, `Amigos`.  
