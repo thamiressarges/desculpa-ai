@@ -33,16 +33,18 @@ Objetivo: construir todo o visual, componentes reutilizáveis e telas navegávei
 **RF:** DESIGN_SYSTEM (seções 2 a 8)  
 **Depende de:** TASK-001  
 **Prioridade:** Crítica  
-**Complexidade:** P
+**Complexidade:** P  
+**Status:** Concluída (Issue #1, PR #43, merged em main)
 
 Criar `src/styles/design-tokens.css` com variáveis `--ds-*` (cores primária/secundária/accent/neutras/semânticas, tipografia, espaçamento, border-radius, sombras) para modos light e dark.  
 Mapear `theme.extend.colors` do Tailwind para os tokens (`primary`, `background`, `text-primary`, etc.).  
 Registrar fonte `Inter` (Google Fonts ou fontsource).
 
 **Critérios de aceite:**
-- Classes Tailwind (`bg-primary`, `text-primary`, `border-border`, etc.) resolvem para os tokens `--ds-*`.
-- Modo escuro ativado via classe `dark` do Tailwind.
-- Fonte Inter aplicada globalmente.
+- [x] Classes Tailwind (`bg-primary`, `text-primary`, `border-border`, etc.) resolvem para os tokens `--ds-*`.
+- [x] Modo escuro ativado via classe `dark` do Tailwind.
+- [x] Fonte Inter aplicada globalmente.
+- [x] Mapeamento `--color-*` completo (hover/active/disabled para primary, secondary, error, border-hover) em light e dark.
 
 ---
 

@@ -33,11 +33,11 @@ Nenhum item deve ser marcado como concluído antes de evidência verificável.
 ## 3. Onda 1 — Tokens, componentes base e telas com mocks (UI/UX)
 
 ### Tokens de design
-- [ ] TASK-002 — Criar src/styles/design-tokens.css com variáveis --ds-* (cores, tipografia, espaçamento, border-radius, sombras) para modos light e dark
-- [ ] TASK-002 — Mapear theme.extend.colors do Tailwind para os tokens
-- [ ] TASK-002 — Registrar fonte Inter (Google Fonts ou fontsource)
-- [ ] TASK-002 — Verificar classes Tailwind (bg-primary, text-primary, border-border, etc.) resolvendo para tokens --ds-*
-- [ ] TASK-002 — Modo escuro ativado via classe dark do Tailwind
+- [x] TASK-002 — Criar src/styles/design-tokens.css com variáveis --ds-* (cores, tipografia, espaçamento, border-radius, sombras) para modos light e dark
+- [x] TASK-002 — Mapear theme.extend.colors do Tailwind para os tokens
+- [x] TASK-002 — Registrar fonte Inter (Google Fonts ou fontsource)
+- [x] TASK-002 — Verificar classes Tailwind (bg-primary, text-primary, border-border, etc.) resolvendo para tokens --ds-*
+- [x] TASK-002 — Modo escuro ativado via classe dark do Tailwind
 
 ### Componentes base
 - [x] TASK-003 — Botão: tamanhos sm/md/lg, estados default/hover/active/focus/disabled/loading, variantes primary/secondary/ghost/danger/loading
