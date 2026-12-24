@@ -37,7 +37,7 @@ export function Table<T extends Record<string, unknown>>({
   return (
     <div
       className={clsx(
-        'rounded-md border border-border bg-background shadow-sm overflow-hidden',
+        'rounded-md border border-border bg-background shadow-sm overflow-x-auto sm:overflow-visible',
         className,
       )}
     >
