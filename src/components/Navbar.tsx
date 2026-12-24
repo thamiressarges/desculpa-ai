@@ -6,8 +6,6 @@ import { Button } from './Button'
 import { useMockAuth } from '../contexts/MockAuthContext'
 
 const visitorLinks = [
-  { to: '/', label: 'Home', icon: null },
-  { to: '/login', label: 'Login', icon: null },
   { to: '/registro', label: 'Cadastro', icon: null },
 ] as const
 
