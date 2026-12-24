@@ -245,7 +245,8 @@ Após confirmação: botão desabilitado durante requisição, registro removido
 **RF:** RNF-005  
 **Depende de:** TASK-004, TASK-011, TASK-012  
 **Prioridade:** Alta  
-**Complexidade:** M
+**Complexidade:** M  
+**Status:** Concluída (Issue #10, PR #44, merged em main)
 
 Contraste mínimo 4.5:1 (texto normal) e 3:1 (texto grande).  
 Labels visíveis em todos os campos (não depender apenas de placeholder).  
@@ -257,9 +258,12 @@ Respeitar `prefers-reduced-motion` (desabilitar shimmer e animações pesadas).
 Cores não usadas como único meio de informação (ícones + texto).
 
 **Critérios de aceite:**
-- Aplicação passa critérios de contraste WCAG AA.
-- Todos os elementos interativos têm foco visível.
-- Navegação por teclado funcional (Tab, Enter, Espaço, `Esc`).
+- [x] Aplicação passa critérios de contraste WCAG AA.
+- [x] Todos os elementos interativos têm foco visível.
+- [x] Navegação por teclado funcional (Tab, Enter, Espaço, `Esc`).
+- [x] Labels associadas programaticamente (`htmlFor`/`id`) com `aria-describedby` para erros.
+- [x] `prefers-reduced-motion` desabilita shimmer/spin/pulse.
+- [x] Corrigido anti-padrão `<a>` envolvendo `<button>` em Minhas Desculpas.
 
 ---
 
