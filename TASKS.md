@@ -271,7 +271,8 @@ Cores não usadas como único meio de informação (ícones + texto).
 **RF:** RNF-003  
 **Depende de:** TASK-011, TASK-012  
 **Prioridade:** Alta  
-**Complexidade:** M
+**Complexidade:** M  
+**Status:** Concluída (Issue #11, PR #45, merged em main)
 
 Layout adaptado para breakpoints `sm`/`md`/`lg`/`xl`.  
 Tabela com rolagem horizontal (`overflow-x-auto`) em mobile quando colunas excederem largura.  

@@ -65,7 +65,7 @@ Nenhum item deve ser marcado como concluído antes de evidência verificável.
 ## 4. Onda 1 — Aprovação visual, responsividade e acessibilidade
 
 - [x] TASK-013 — Acessibilidade visual (WCAG AA): contraste 4.5:1 normal / 3:1 grande, labels visíveis, toque 44×44px, foco visível, teclado (Tab/Enter/Espaço/Esc), aria-live em toasts, prefers-reduced-motion, ícones + texto
-- [ ] TASK-014 — Responsividade: breakpoints sm/md/lg/xl, tabela com rolagem horizontal em mobile, modal 90–95% largura mobile, navbar mobile
+- [x] TASK-014 — Responsividade: breakpoints sm/md/lg/xl, tabela com rolagem horizontal em mobile, modal 90–95% largura mobile, navbar mobile
 - [ ] Revisar conformidade com DESIGN_SYSTEM (cores, tipografia, espaçamento, border-radius, sombras)
 - [ ] Aprovação visual do DESIGN_SYSTEM (status: aguardando validação do produto)
 
