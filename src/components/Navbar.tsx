@@ -86,7 +86,7 @@ export function Navbar() {
                   navigate('/login')
                   setIsMenuOpen(false)
                 }}
-                className="ml-2"
+                className="ml-2 cursor-pointer"
               >
                 Entrar
               </Button>
@@ -155,7 +155,7 @@ export function Navbar() {
                   navigate('/login')
                   setIsMenuOpen(false)
                 }}
-                className="w-full"
+                className="w-full cursor-pointer"
               >
                 Entrar
               </Button>
