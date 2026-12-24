@@ -122,7 +122,16 @@ Dados realistas e consistentes com o esquema da tabela `public.excuses` (PRD se�
 **RF:** RF-007  
 **Depende de:** TASK-003, TASK-004  
 **Prioridade:** Crítica  
-**Complexidade:** M
+**Complexidade:** M  
+**Status:** Concluída (Issue #6, PR #36, merged em main)
+
+**Critérios de aceite:**
+- [x] Navbar reflete o estado de autenticação (mockado em Onda 1).
+- [x] Links funcionam e navegam entre rotas.
+- [x] Visual coerente com DESIGN_SYSTEM (cores, tipografia, estados hover/active).
+- [x] Navbar aparece em todas as páginas (/, /login, /registro, /gerador, /minhas-desculpas).
+- [x] Links Home e Login removidos da Navbar visitante (apenas Cadastro permanece).
+- [x] Cursor pointer no botao Entrar.
 
 Componente `Navbar` fixo no topo (64px desktop / 56px mobile).  
 Visitante: links `Home`, `Login`, `Cadastro`.  
@@ -140,17 +149,13 @@ Estados link ativo/inativo/hover, responsividade mobile (menu hamburguer ou adap
 **RF:** RF-001, RF-002  
 **Depende de:** TASK-006, TASK-007  
 **Prioridade:** Crítica  
-**Complexidade:** P
-
-Texto explicativo sobre o DesculpaAI.  
-CTA "Começar" (botão primário `lg`).  
-Redirecionamento inteligente: autenticado → `/gerador`; visitante não autenticado → `/login` (estado de auth mockado em Onda 1).  
-Layout responsivo, container máximo 1200px.
+**Complexidade:** P  
+**Status:** Concluída (Issue #8, PR #37, merged em main)
 
 **Critérios de aceite:**
-- CTA "Começar" funciona e redireciona conforme estado de auth.
-- Visual alinhado ao DESIGN_SYSTEM (títulos h1, container, espaçamento).
-- Página renderiza em mobile, tablet e desktop.
+- [x] CTA "Começar" funciona e redireciona conforme estado de auth.
+- [x] Visual alinhado ao DESIGN_SYSTEM (títulos h1, container, espaçamento).
+- [x] Página renderiza em mobile, tablet e desktop.
 
 ---
 
@@ -158,18 +163,13 @@ Layout responsivo, container máximo 1200px.
 **RF:** RF-003, RF-005  
 **Depende de:** TASK-003, TASK-004  
 **Prioridade:** Crítica  
-**Complexidade:** M
-
-Formulário: e-mail, senha, confirmação de senha.  
-Validação de senha forte em tempo real com checklist visual dinâmico (5 critérios: ≥8 caracteres, maiúscula, minúscula, número, caractere especial).  
-Botão "Criar conta" desabilitado enquanto critérios não forem atendidos.  
-Mensagem de confirmação de e-mail enviada após sucesso (mock).  
-Link "Já tem conta? Faça login".
+**Complexidade:** M  
+**Status:** Concluída (Issue #13, PR #38, merged em main)
 
 **Critérios de aceite:**
-- Checklist visual mostra itens pendentes e atendidos em tempo real.
-- Botão "Criar conta" permanece desabilitado até todos os 5 critérios serem atendidos.
-- Exibe mensagem de confirmação de e-mail após cadastro (mock).
+- [x] Checklist visual mostra itens pendentes e atendidos em tempo real.
+- [x] Botão "Criar conta" permanece desabilitado até todos os 5 critérios serem atendidos.
+- [x] Exibe mensagem de confirmação de e-mail após cadastro (mock).
 
 ---
 

@@ -53,9 +53,9 @@ Nenhum item deve ser marcado como concluído antes de evidência verificável.
 - [x] TASK-006 — Mocks com ≥ 5 desculpas por usuário, category/tone restritos aos valores do PRD
 
 ### Telas com mocks
-- [ ] TASK-007 — Navbar dinâmica (visitante: Home/Login/Cadastro; autenticado: Gerador/Minhas Desculpas/e-mail/Logout)
-- [ ] TASK-008 — Página Home (/) com CTA "Começar" e redirecionamento inteligente (auth → /gerador; visitante → /login)
-- [ ] TASK-009 — Página Cadastro (/registro) com validação de senha forte (5 critérios em tempo real)
+- [x] TASK-007 — Navbar dinâmica (visitante: Home/Login/Cadastro; autenticado: Gerador/Minhas Desculpas/e-mail/Logout) — Issue #6, PR #36, merged em main
+- [x] TASK-008 — Página Home (/) com CTA "Começar" e redirecionamento inteligente (auth → /gerador; visitante → /login) — Issue #8, PR #37, merged em main
+- [x] TASK-009 — Página Cadastro (/registro) com validação de senha forte (5 critérios em tempo real) — Issue #13, PR #38, merged em main
 - [ ] TASK-010 — Página Login (/login) com aviso de e-mail não confirmado e botão de reenvio
 - [ ] TASK-011 — Página Gerador (/gerador) com dados mockados (situação ≤500 chars, categoria, tom, loading, erro, salvar/salvo)
 - [ ] TASK-012 — Página Minhas Desculpas (/minhas-desculpas) com tabela, cópia, exclusão com modal e estado vazio
