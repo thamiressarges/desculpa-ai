@@ -76,7 +76,7 @@ export function Modal({
         aria-modal="true"
         aria-labelledby={title ? 'modal-title' : undefined}
         className={clsx(
-          'fixed left-[50%] top-[50%] z-50 -translate-x-1/2 -translate-y-1/2 w-full max-w-[720px] p-6 rounded-xl bg-background border border-border shadow-lg',
+          'fixed left-[50%] top-[50%] z-50 -translate-x-1/2 -translate-y-1/2 w-full max-w-[92vw] md:max-w-[720px] p-6 rounded-xl bg-background border border-border shadow-lg',
           className,
         )}
         tabIndex={-1}
