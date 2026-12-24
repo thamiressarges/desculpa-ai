@@ -6,7 +6,7 @@ import { Table } from '../components/Table'
 import { Modal } from '../components/Modal'
 import { Skeleton } from '../components/Skeleton'
 import { showError, showSuccess } from '../lib/toast'
-import { useMockAuth } from '../contexts/MockAuthContext'
+import { useAuth } from '../contexts/AuthContext'
 import { getExcusesByUser } from '../mocks/excuses'
 import type { Excuse } from '../mocks/excuses'
 
@@ -19,7 +19,7 @@ function formatDate(isoString: string): string {
 }
 
 export function MinhasDesculpasPage() {
-  const { user, isAuthenticated, isLoading: authLoading } = useMockAuth()
+  const { user, isAuthenticated, isLoading: authLoading } = useAuth()
   const navigate = useNavigate()
 
   const [excuses, setExcuses] = useState<Excuse[]>([])

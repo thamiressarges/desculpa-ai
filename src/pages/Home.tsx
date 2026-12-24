@@ -1,10 +1,10 @@
 import { Zap, Clock, ShieldCheck } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { Button } from '../components/Button'
-import { useMockAuth } from '../contexts/MockAuthContext'
+import { useAuth } from '../contexts/AuthContext'
 
 function Home() {
-  const { isAuthenticated, isLoading } = useMockAuth()
+  const { isAuthenticated, isLoading } = useAuth()
   const navigate = useNavigate()
 
   const handleComecarClick = () => {

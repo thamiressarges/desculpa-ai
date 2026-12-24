@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { Menu, LogOut, Users, ClipboardList, MessageCircle } from 'lucide-react'
 import { clsx } from 'clsx'
 import { Button } from './Button'
-import { useMockAuth } from '../contexts/MockAuthContext'
+import { useAuth } from '../contexts/AuthContext'
 
 const visitorLinks = [
   { to: '/registro', label: 'Cadastro', icon: null },
@@ -15,7 +15,7 @@ const authenticatedLinks = [
 ] as const
 
 export function Navbar() {
-  const { user, isAuthenticated, signOut } = useMockAuth()
+  const { user, isAuthenticated, signOut } = useAuth()
   const location = useLocation()
   const navigate = useNavigate()
   const [isMenuOpen, setIsMenuOpen] = useState(false)

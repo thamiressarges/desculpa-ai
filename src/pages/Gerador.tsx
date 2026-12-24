@@ -1,11 +1,12 @@
 import { useState, useCallback } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { Copy, CheckCircle2, AlertCircle } from 'lucide-react'
 import { Button } from '../components/Button'
 import { Textarea } from '../components/Textarea'
 import { Select } from '../components/Select'
 import { Badge } from '../components/Badge'
 import { showSuccess } from '../lib/toast'
-import { useMockAuth } from '../contexts/MockAuthContext'
+import { useAuth } from '../contexts/AuthContext'
 import { EXCUSES } from '../mocks/excuses'
 import type { Category } from '../mocks/categories'
 import type { Tone } from '../mocks/tones'
@@ -13,7 +14,8 @@ import type { Tone } from '../mocks/tones'
 type GeneratorStatus = 'idle' | 'loading' | 'success' | 'error'
 
 export function GeradorPage() {
-  const { isAuthenticated, signIn } = useMockAuth()
+  const { isAuthenticated } = useAuth()
+  const navigate = useNavigate()
 
   const [situation, setSituation] = useState('')
   const [category, setCategory] = useState<Category>('Trabalho')
@@ -71,7 +73,7 @@ export function GeradorPage() {
           <Button
             variant="primary"
             size="lg"
-            onClick={() => signIn('', '')}
+            onClick={() => navigate('/login')}
           >
             Entrar
           </Button>
