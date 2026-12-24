@@ -1,44 +1,172 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Button } from '../components/Button'
+import { Input } from '../components/Input'
+import { CheckCircle2, Mail } from 'lucide-react'
+import { showSuccess } from '../lib/toast'
+
+interface PasswordCriterion {
+  id: string
+  label: string
+  test: (password: string) => boolean
+}
+
+const PASSWORD_CRITERIA: PasswordCriterion[] = [
+  { id: 'length', label: 'No mínimo 8 caracteres', test: (p) => p.length >= 8 },
+  { id: 'uppercase', label: 'Letra maiúscula', test: (p) => /[A-Z]/.test(p) },
+  { id: 'lowercase', label: 'Letra minúscula', test: (p) => /[a-z]/.test(p) },
+  { id: 'number', label: 'Um número', test: (p) => /\d/.test(p) },
+  { id: 'special', label: 'Um caractere especial', test: (p) => /[^A-Za-z0-9]/.test(p) },
+]
 
 export function RegistroPage() {
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [confirmPassword, setConfirmPassword] = useState('')
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [showSuccessMessage, setShowSuccessMessage] = useState(false)
+
+  const criteriaMet = PASSWORD_CRITERIA.filter((c) => c.test(password))
+  const allCriteriaMet = criteriaMet.length === PASSWORD_CRITERIA.length
+  const passwordsMatch = password === confirmPassword && password.length > 0
+  const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+  const canSubmit = allCriteriaMet && passwordsMatch && isEmailValid && !isSubmitting
+
+  const handleSubmit = (event: React.FormEvent) => {
+    event.preventDefault()
+    setIsSubmitting(true)
+    setTimeout(() => {
+      setIsSubmitting(false)
+      setShowSuccessMessage(true)
+      showSuccess('Conta criada com sucesso! Verifique seu e-mail para confirmar.')
+    }, 1000)
+  }
+
+  if (showSuccessMessage) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="bg-card border border-border rounded-xl shadow-sm p-8 text-center max-w-md w-full">
+          <div className="w-16 h-16 rounded-full bg-success/10 flex items-center justify-center mx-auto mb-6 text-success">
+            <CheckCircle2 className="w-8 h-8" aria-hidden="true" />
+          </div>
+          <h1 className="text-text-h1 font-bold text-text-primary mb-4">Conta criada!</h1>
+          <p className="text-text-secondary mb-8">
+            Enviamos um e-mail de confirmação para{' '}
+            <span className="font-medium text-text-primary">{email}</span>. Por
+            favor, clique no link no e-mail para ativar sua conta.
+          </p>
+          <Link
+            to="/login"
+            className="inline-flex items-center gap-2 text-primary hover:text-primary-hover font-medium text-sm"
+          >
+            Ir para o login <Mail className="w-4 h-4" aria-hidden="true" />
+          </Link>
+        </div>
+      </div>
+    )
+  }
+
   return (
     <div className="min-h-screen bg-background">
       <main className="mx-auto max-w-md px-4 py-12">
         <div className="bg-card border border-border rounded-xl shadow-sm p-8">
-          <h1 className="text-text-h1 font-bold text-text-primary mb-6">Criar conta</h1>
-          <form className="space-y-4">
+          <h1 className="text-text-h1 font-bold text-text-primary mb-6">
+            Criar conta
+          </h1>
+
+          <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <label className="block text-text-primary text-sm font-medium mb-1">E-mail</label>
-              <input
+              <label className="block text-text-primary text-sm font-medium mb-1">
+                E-mail
+              </label>
+              <Input
                 type="email"
-                className="w-full h-[44px] px-4 py-2.5 text-sm rounded-md border border-border bg-background text-text-primary placeholder:text-text-muted outline-none focus-visible:border-primary focus-visible:ring-1 focus-visible:ring-primary focus-visible:ring-opacity-20"
                 placeholder="seu@email.com"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                error={!isEmailValid && email.length > 0}
+                required
               />
+              {!isEmailValid && email.length > 0 && (
+                <p className="text-error text-xs mt-1">
+                  Informe um e-mail válido.
+                </p>
+              )}
             </div>
+
             <div>
-              <label className="block text-text-primary text-sm font-medium mb-1">Senha</label>
-              <input
+              <label className="block text-text-primary text-sm font-medium mb-1">
+                Senha
+              </label>
+              <Input
                 type="password"
-                className="w-full h-[44px] px-4 py-2.5 text-sm rounded-md border border-border bg-background text-text-primary placeholder:text-text-muted outline-none focus-visible:border-primary focus-visible:ring-1 focus-visible:ring-primary focus-visible:ring-opacity-20"
                 placeholder="••••••••"
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                error={password.length > 0 && !allCriteriaMet}
+                required
               />
             </div>
+
             <div>
-              <label className="block text-text-primary text-sm font-medium mb-1">Confirme a senha</label>
-              <input
+              <label className="block text-text-primary text-sm font-medium mb-1">
+                Confirme a senha
+              </label>
+              <Input
                 type="password"
-                className="w-full h-[44px] px-4 py-2.5 text-sm rounded-md border border-border bg-background text-text-primary placeholder:text-text-muted outline-none focus-visible:border-primary focus-visible:ring-1 focus-visible:ring-primary focus-visible:ring-opacity-20"
                 placeholder="••••••••"
+                value={confirmPassword}
+                onChange={(event) => setConfirmPassword(event.target.value)}
+                error={confirmPassword.length > 0 && !passwordsMatch}
+                required
               />
+              {confirmPassword.length > 0 && !passwordsMatch && (
+                <p className="text-error text-xs mt-1">
+                  As senhas não coincidem.
+                </p>
+              )}
             </div>
-            <Button variant="primary" size="lg" className="w-full" disabled>
+
+            <div className="space-y-2 pt-1">
+              <p className="text-text-secondary text-xs font-medium uppercase tracking-wider mb-2">
+                Requisitos da senha
+              </p>
+              {PASSWORD_CRITERIA.map((criterion) => {
+                const met = criterion.test(password)
+                return (
+                  <div key={criterion.id} className="flex items-center gap-2">
+                    <CheckCircle2
+                      className={`w-4 h-4 ${met ? 'text-success' : 'text-text-muted'}`}
+                      aria-hidden="true"
+                    />
+                    <span
+                      className={`text-xs ${met ? 'text-text-primary' : 'text-text-muted'}`}
+                    >
+                      {criterion.label}
+                    </span>
+                  </div>
+                )
+              })}
+            </div>
+
+            <Button
+              variant="primary"
+              size="lg"
+              className="w-full"
+              type="submit"
+              disabled={!canSubmit}
+              loading={isSubmitting}
+            >
               Criar conta
             </Button>
           </form>
-          <p className="mt-4 text-text-secondary text-sm text-center">
+
+          <p className="mt-6 text-text-secondary text-sm text-center">
             Já tem conta?{' '}
-            <Link to="/login" className="text-primary hover:text-primary-hover font-medium">
+            <Link
+              to="/login"
+              className="text-primary hover:text-primary-hover font-medium"
+            >
               Faça login
             </Link>
           </p>
