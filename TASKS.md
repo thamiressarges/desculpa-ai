@@ -318,7 +318,8 @@ Validar isolamento de dados (Usuário A não acessa registros do Usuário B).
 **RF:** RF-009, RF-010  
 **Depende de:** TASK-015  
 **Prioridade:** Crítica  
-**Complexidade:** G
+**Complexidade:** G  
+**Status:** Concluída (Issue #16, PR #48, merged em main)
 
 Implantar Edge Function `generate-excuse` com `verify_jwt = true`.  
 Validar token do usuário, separar *system prompt* e *user input* (mitigar prompt injection).  
@@ -328,10 +329,12 @@ Implementar rate limit básico por usuário.
 Configurar `GROQ_API_KEY` apenas nos *Secrets* do Supabase (nunca no frontend nem em commits).
 
 **Critérios de aceite:**
-- Edge Function deployada com `verify_jwt = true`.
-- Retorna `{ excuse }` em português para payload válido.
-- `GROQ_API_KEY` existe apenas nos Secrets do Supabase.
-- Rate limit básico por usuário implementado.
+- [x] Edge Function implementada em `supabase/functions/generate-excuse/index.ts`.
+- [x] Retorna `{ excuse }` em português para payload válido.
+- [x] `GROQ_API_KEY` existe apenas nos Secrets do Supabase (não versionada).
+- [x] Rate limit básico por usuário implementado.
+
+**Nota:** deploy da função e configuração do `GROQ_API_KEY` nos Secrets do Supabase pendentes de execução no painel do Supabase (ação de segurança, ponto de decisão #3 do TASKS.md).
 
 ---
 

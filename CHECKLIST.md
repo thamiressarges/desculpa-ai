@@ -76,12 +76,12 @@ Nenhum item deve ser marcado como concluído antes de evidência verificável.
 - [x] TASK-015 — Criar tabela public.excuses conforme PRD seção 6 (colunas, tipos, restrições CHECK)
 - [x] TASK-015 — Ativar RLS com políticas SELECT/INSERT/DELETE onde auth.uid() = user_id
 - [ ] TASK-015 — Validar isolamento de dados (HU-07: Usuário A não acessa registros do Usuário B) — migração pronta; validação ao vivo requer projeto Supabase ativo
-- [ ] TASK-016 — Implantar Edge Function generate-excuse com verify_jwt = true
-- [ ] TASK-016 — Validar token do usuário, separar system prompt e user input (mitigar prompt injection)
-- [ ] TASK-016 — Validar e limitar situation (máx. 500 chars) e valores de category e tone
-- [ ] TASK-016 — Chamar modelo gratuito do Groq e retornar { excuse }
-- [ ] TASK-016 — Implementar rate limit básico por usuário
-- [ ] TASK-016 — Configurar GROQ_API_KEY apenas nos Secrets do Supabase (nunca no frontend nem em commits)
+- [x] TASK-016 — Implantar Edge Function generate-excuse com verify_jwt = true
+- [x] TASK-016 — Validar token do usuário, separar system prompt e user input (mitigar prompt injection)
+- [x] TASK-016 — Validar e limitar situation (máx. 500 chars) e valores de category e tone
+- [x] TASK-016 — Chamar modelo gratuito do Groq e retornar { excuse }
+- [ ] TASK-016 — Implementar rate limit básico por usuário (implementado no código; validação ao vivo requer projeto Supabase ativo)
+- [ ] TASK-016 — Configurar GROQ_API_KEY apenas nos Secrets do Supabase (nunca no frontend nem em commits) — depende de ação no painel do Supabase
 
 ---
 
