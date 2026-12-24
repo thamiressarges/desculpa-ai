@@ -1,5 +1,5 @@
-import { BrowserRouter, Routes, Route, Outlet } from 'react-router-dom'
-import { MockAuthProvider } from './contexts/MockAuthContext'
+import { BrowserRouter, Routes, Route, Outlet, Navigate } from 'react-router-dom'
+import { AuthProvider, useAuth } from './contexts/AuthContext'
 import { Navbar } from './components/Navbar'
 import Home from './pages/Home'
 import { LoginPage } from './pages/Login'
@@ -18,21 +18,39 @@ function AuthLayout() {
   )
 }
 
+function RequireAuth() {
+  const { isAuthenticated, isLoading } = useAuth()
+  if (isLoading) return null
+  if (!isAuthenticated) return <Navigate to="/login" replace />
+  return <Outlet />
+}
+
+function RequireGuest() {
+  const { isAuthenticated, isLoading } = useAuth()
+  if (isLoading) return null
+  if (isAuthenticated) return <Navigate to="/gerador" replace />
+  return <Outlet />
+}
+
 function App() {
   return (
-    <MockAuthProvider>
+    <AuthProvider>
       <BrowserRouter>
         <Routes>
-          <Route element={<AuthLayout />}>
-            <Route path="/" element={<Home />} />
+          <Route path="/" element={<Home />} />
+          <Route element={<RequireGuest />}>
             <Route path="login" element={<LoginPage />} />
             <Route path="registro" element={<RegistroPage />} />
-            <Route path="gerador" element={<GeradorPage />} />
-            <Route path="minhas-desculpas" element={<MinhasDesculpasPage />} />
+          </Route>
+          <Route element={<AuthLayout />}>
+            <Route element={<RequireAuth />}>
+              <Route path="gerador" element={<GeradorPage />} />
+              <Route path="minhas-desculpas" element={<MinhasDesculpasPage />} />
+            </Route>
           </Route>
         </Routes>
       </BrowserRouter>
-    </MockAuthProvider>
+    </AuthProvider>
   )
 }
 

@@ -300,7 +300,8 @@ Objetivo: banco de dados, backend/APIs, autenticação real, segurança, substit
 **RF:** RF-011, RF-012, HU-07  
 **Depende de:** —  
 **Prioridade:** Crítica  
-**Complexidade:** M
+**Complexidade:** M  
+**Status:** Concluída (Issue #15, PR #46, merged em main)
 
 Criar tabela `public.excuses` conforme PRD seção 6 (colunas, tipos, restrições CHECK).  
 Ativar RLS com políticas: `SELECT`/`INSERT`/`DELETE` onde `auth.uid() = user_id`.  

@@ -3,10 +3,10 @@ import { useNavigate, Link } from 'react-router-dom'
 import { AlertCircle, RefreshCw } from 'lucide-react'
 import { Button } from '../components/Button'
 import { Input } from '../components/Input'
-import { useMockAuth } from '../contexts/MockAuthContext'
+import { useAuth } from '../contexts/AuthContext'
 
 export function LoginPage() {
-  const { isAuthenticated, isLoading, isEmailConfirmed, authError, signIn, resendConfirmationEmail } = useMockAuth()
+  const { isAuthenticated, isLoading, authError, signIn, resendConfirmationEmail } = useAuth()
   const navigate = useNavigate()
 
   const [email, setEmail] = useState('')
@@ -36,7 +36,7 @@ export function LoginPage() {
     return null
   }
 
-  const emailNotConfirmed = !isEmailConfirmed && authError !== null
+  const emailNotConfirmed = authError !== null
 
   return (
     <div className="min-h-screen bg-background">
@@ -54,7 +54,7 @@ export function LoginPage() {
                     Antes de fazer login, confirme seu e-mail. Verifique sua caixa de entrada e clique no link de confirmação.
                   </p>
                   <button
-                    onClick={resendConfirmationEmail}
+                    onClick={() => resendConfirmationEmail(email)}
                     disabled={isLoading}
                     className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-primary hover:text-primary-hover underline underline-offset-4"
                   >
