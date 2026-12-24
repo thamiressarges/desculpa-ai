@@ -83,15 +83,17 @@ export function Modal({
       >
         {title && <h2 id="modal-title" className="text-text-primary text-lg font-semibold">{title}</h2>}
         <div className="mt-4 space-y-3">{children}</div>
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={onClose}
-          className="absolute right-4 top-4"
-          aria-label="Fechar modal"
-        >
-          <X className="w-4 h-4" aria-hidden="true" />
-        </Button>
+        {!destructive && (
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={onClose}
+            className="absolute right-4 top-4"
+            aria-label="Fechar modal"
+          >
+            <X className="w-4 h-4" aria-hidden="true" />
+          </Button>
+        )}
       </div>
     </>
   )
