@@ -7,9 +7,11 @@ import { Select } from '../components/Select'
 import { Badge } from '../components/Badge'
 import { showSuccess } from '../lib/toast'
 import { useAuth } from '../contexts/AuthContext'
-import { EXCUSES } from '../mocks/excuses'
+import { createClient } from '../lib/supabase'
 import type { Category } from '../mocks/categories'
 import type { Tone } from '../mocks/tones'
+
+const supabase = createClient()
 
 type GeneratorStatus = 'idle' | 'loading' | 'success' | 'error'
 
@@ -27,27 +29,34 @@ export function GeradorPage() {
   const maxLength = 500
   const remainingChars = maxLength - situation.length
 
-  const handleGenerate = useCallback(() => {
+  const handleGenerate = useCallback(async () => {
     if (!situation.trim()) return
 
     setStatus('loading')
     setIsSaved(false)
 
-    setTimeout(() => {
-      const matching = EXCUSES.filter(
-        (e) => e.category === category && e.tone === tone,
+    try {
+      const { data, error } = await supabase.functions.invoke(
+        'generate-excuse',
+        { body: { situation, category, tone } },
       )
-      const pool = matching.length > 0 ? matching : EXCUSES
-      const random = pool[Math.floor(Math.random() * pool.length)]
 
-      if (!random) {
+      if (error || !data) {
         setStatus('error')
         return
       }
 
-      setGeneratedExcuse(random.excuse_text)
+      const excuse = (data as { excuse?: string }).excuse
+      if (!excuse) {
+        setStatus('error')
+        return
+      }
+
+      setGeneratedExcuse(excuse)
       setStatus('success')
-    }, 1200)
+    } catch {
+      setStatus('error')
+    }
   }, [situation, category, tone])
 
   const handleSave = useCallback(() => {
