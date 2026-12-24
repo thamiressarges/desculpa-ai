@@ -1,7 +1,15 @@
 import { Zap, Clock, ShieldCheck } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
 import { Button } from '../components/Button'
+import { useMockAuth } from '../contexts/MockAuthContext'
 
 function Home() {
+  const { isAuthenticated, isLoading } = useMockAuth()
+  const navigate = useNavigate()
+
+  const handleComecarClick = () => {
+    navigate(isAuthenticated ? '/gerador' : '/login')
+  }
   return (
     <div className="min-h-screen bg-background text-text-primary">
       <main className="mx-auto max-w-7xl px-4 py-12">
@@ -15,8 +23,13 @@ function Home() {
           <p className="text-text-secondary mb-8 max-w-2xl mx-auto text-lg">
             Crie desculpas criativas, contextuais e convincentes para qualquer situação com a ajuda da IA.
           </p>
-          <Button variant="primary" size="lg">
-            Começar grátis
+          <Button
+            variant="primary"
+            size="lg"
+            onClick={handleComecarClick}
+            disabled={isLoading}
+          >
+            Começar
           </Button>
         </section>
 
