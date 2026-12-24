@@ -221,7 +221,8 @@ Estados visuais: normal, vazio, loading, erro. Em erro/429, exibe mensagem amig�
 **RF:** RF-012, RF-013, RF-014  
 **Depende de:** TASK-003, TASK-004, TASK-005, TASK-006  
 **Prioridade:** Crítica  
-**Complexidade:** M
+**Complexidade:** M  
+**Status:** Concluída (Issue #9, PR #42, merged em main)
 
 Tabela: `Situação`, `Categoria`, `Tom`, `Desculpa`, `Data`, `Ações`.  
 Estado vazio amigável com CTA para `/gerador`.  

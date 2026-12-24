@@ -58,7 +58,7 @@ Nenhum item deve ser marcado como concluído antes de evidência verificável.
 - [x] TASK-009 — Página Cadastro (/registro) com validação de senha forte (5 critérios em tempo real) — Issue #13, PR #38, merged em main
 - [x] TASK-010 — Página Login (/login) com aviso de e-mail não confirmado e botão de reenvio
 - [x] TASK-011 — Página Gerador (/gerador) com dados mockados (situação ≤500 chars, categoria, tom, loading, erro, salvar/salvo) — Issue #14, PR #41, merged em main
-- [ ] TASK-012 — Página Minhas Desculpas (/minhas-desculpas) com tabela, cópia, exclusão com modal e estado vazio
+- [x] TASK-012 — Página Minhas Desculpas (/minhas-desculpas) com tabela, cópia, exclusão com modal e estado vazio — Issue #9, PR #42, merged em main
 
 ---
 
